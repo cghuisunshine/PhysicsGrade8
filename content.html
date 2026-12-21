@@ -3,59 +3,222 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>八年级物理 · 上册 | 学习目录</title>
+  <title>物理学习目录 · 八年级物理与大学物理</title>
   <style>
     * { box-sizing: border-box }
     body { margin: 0; background: #f3f6fb; color: #162b47; font: 16px/1.6 system-ui, sans-serif }
-    main { max-width: 760px; margin: auto; padding: 36px 16px 64px }
-    header { background: #123866; color: white; border-radius: 18px; padding: 28px }
-    h1 { margin: 6px 0 0; font-size: clamp(26px, 5vw, 38px) }
-    header small { color: #c7defa; letter-spacing: .08em }
-    a { display: inline-block; color: #1459aa; padding: 8px 12px; border-radius: 8px; text-decoration: none; background: #edf4ff; font-size: 15px }
-    a:hover, a:focus-visible { text-decoration: underline; background: #dbeaff; color: #123866 }
-    section { margin-top: 20px; padding: 16px 22px; border: 1px solid #dbe3ef; background: white; border-radius: 16px; scroll-margin: 14px }
-    h2 { margin: 4px 0 12px; font-size: 20px }
-    .lesson { display: flex; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid #e5ebf3 }
-    strong { flex: 1; font-weight: 500 }
-    span { color: #526a89; margin-right: 12px }
-    .practice { background: #1967cf; color: white }
+    main { max-width: 960px; margin: auto; padding: 28px 16px 64px }
+    header { background: #123866; color: white; border-radius: 18px; padding: 24px }
+    h1 { margin: 0 0 16px; font-size: clamp(25px, 5vw, 36px) }
+    input { width: 100%; font: inherit; border-radius: 8px; border: none; padding: 10px 14px }
+    output { display: block; margin-top: 10px; color: #c7defa }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px }
+    a { color: #1459aa; text-decoration: none; padding: 8px 12px; border-radius: 8px; background: #edf4ff }
+    nav a { background: #285182; color: white; font-size: 14px }
+    a:hover, a:focus-visible { background: #dbeaff; color: #123866; text-decoration: underline }
+    section { margin-top: 18px; padding: 16px 22px; border: 1px solid #dbe3ef; background: white; border-radius: 16px; scroll-margin: 12px }
+    h2 { margin: 0; font-size: 20px }
+    small { display: block; color: #526a89; overflow-wrap: anywhere; margin: 4px 0 12px }
+    ul { list-style: none; padding: 0; margin: 0 }
+    li { display: flex; gap: 6px; align-items: center; padding: 8px 0; border-top: 1px solid #e5ebf3 }
+    li span { flex: 1; font-weight: 500 }
+    li span:empty { display: none }
+    li span:empty + a { background: transparent; padding-left: 0 }
+    [hidden] { display: none }
     @media (max-width: 580px) {
       section, header { padding: 14px }
-      .lesson { flex-wrap: wrap }
-      strong { flex-basis: 100% }
-      .lesson a { flex: 1; text-align: center; padding: 10px 4px }
+      li { flex-wrap: wrap }
+      li span { flex-basis: 100% }
+      li a { padding: 10px }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <small>北师大版 · 八年级物理上册</small>
-      <h1>第二章　机械运动</h1>
-    </header>
-    <section>
-      <h2>互动练习</h2>
-      <div class="lesson">
-        <strong><span>2.1</span>运动与静止</strong>
-        <a class="practice" href="2.1.html" aria-label="2.1 互动练习">互动练习</a>
-      </div>
-      <div class="lesson">
-        <strong><span>2.2</span>长度及其测量</strong>
-        <a class="practice" href="2.2.html" aria-label="2.2 互动练习">互动练习</a>
-      </div>
-      <div class="lesson">
-        <strong><span>2.3</span>比较物体运动的快慢</strong>
-        <a class="practice" href="2.3.html" aria-label="2.3 互动练习">互动练习</a>
-      </div>
-      <div class="lesson">
-        <strong><span>2.4</span>平均速度</strong>
-        <a class="practice" href="2.4.html" aria-label="2.4 互动练习">互动练习</a>
-      </div>
-      <div class="lesson">
-        <strong><span>2.5</span>平均速度的测量</strong>
-        <a class="practice" href="2.5.html" aria-label="2.5 互动练习">互动练习</a>
-      </div>
-    </section>
-  </main>
+<main>
+  <header>
+    <h1>物理学习目录</h1>
+    <input type="search" aria-label="搜索目录" placeholder="搜索课时、主题或文件名" hidden>
+    <output aria-live="polite">共 115 个页面</output>
+    <nav aria-label="目录导航">
+      <a href="#s0">机械运动 · 互动练习</a>
+      <a href="#s1">教学资料</a>
+      <a href="#s2">同步学与练</a>
+      <a href="#s3">第一章　物态及其变化</a>
+      <a href="#s4">第二章　机械运动</a>
+      <a href="#s5">第三章　声现象</a>
+      <a href="#s6">第四章　光现象</a>
+      <a href="#s7">第五章　透镜及其应用</a>
+      <a href="#s8">2.1 运动与静止 · 专题</a>
+      <a href="#s9">Fundamentals of Physics</a>
+    </nav>
+  </header>
+  <section id="s0">
+    <h2>机械运动 · 互动练习</h2>
+    <small>根目录</small>
+    <ul>
+      <li><span>2.1　运动与静止</span> <a href="2.1.html" title="2.1.html">互动练习</a></li>
+      <li><span>2.2　长度及其测量</span> <a href="2.2.html" title="2.2.html">互动练习</a> <a href="课时2.2 长度及其测量（原卷版）.html" title="课时2.2 长度及其测量（原卷版）.html">原卷</a> <a href="课时2.2 长度及其测量（解析版）.html" title="课时2.2 长度及其测量（解析版）.html">解析</a></li>
+      <li><span>2.3　比较物体运动的快慢</span> <a href="2.3.html" title="2.3.html">互动练习</a> <a href="课时2.3比较物体运动的快慢（原卷版）.html" title="课时2.3比较物体运动的快慢（原卷版）.html">原卷</a> <a href="课时2.3比较物体运动的快慢（解析版）.html" title="课时2.3比较物体运动的快慢（解析版）.html">解析</a></li>
+      <li><span>2.4　平均速度</span> <a href="2.4.html" title="2.4.html">互动练习</a> <a href="课时2.4平均速度（原卷版）.html" title="课时2.4平均速度（原卷版）.html">原卷</a> <a href="课时2.4平均速度（解析版）.html" title="课时2.4平均速度（解析版）.html">解析</a></li>
+      <li><span>2.5　平均速度的测量</span> <a href="2.5.html" title="2.5.html">互动练习</a> <a href="课时2.5平均速度的测量（原卷版）.html" title="课时2.5平均速度的测量（原卷版）.html">原卷</a> <a href="课时2.5平均速度的测量（解析版）.html" title="课时2.5平均速度的测量（解析版）.html">解析</a></li>
+    </ul>
+  </section>
+  <section id="s1">
+    <h2>教学资料</h2>
+    <small>讲义.北师大版初中物理8上</small>
+    <ul>
+      <li><span></span> <a href="讲义.北师大版初中物理8上/教学大纲.html" title="教学大纲.html">教学大纲</a></li>
+      <li><span></span> <a href="讲义.北师大版初中物理8上/10次课教学计划.html" title="10次课教学计划.html">10 次课教学计划</a></li>
+      <li><span></span> <a href="讲义.北师大版初中物理8上/10次课教学计划-简版.html" title="10次课教学计划-简版.html">10 次课教学计划 · 简版</a></li>
+      <li><span></span> <a href="讲义.北师大版初中物理8上/physics_practice.html" title="physics_practice.html">同步练习</a></li>
+      <li><span></span> <a href="讲义.北师大版初中物理8上/practice.template.html" title="practice.template.html">练习页面模板</a></li>
+    </ul>
+  </section>
+  <section id="s2">
+    <h2>同步学与练</h2>
+    <small>讲义.北师大版初中物理8上/2024新</small>
+    <ul>
+      <li><span></span> <a href="讲义.北师大版初中物理8上/2024新/index.html" title="index.html">五章同步练习总目录</a></li>
+    </ul>
+  </section>
+  <section id="s3">
+    <h2>第一章　物态及其变化</h2>
+    <small>讲义.北师大版初中物理8上/2024新/HTML</small>
+    <ul>
+      <li><span>1.1　物态变化 温度</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/1.1原卷.html" title="1.1原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/1.1解析.html" title="1.1解析.html">解析</a></li>
+      <li><span>1.2　熔化和凝固</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/1.2原卷.html" title="1.2原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/1.2解析.html" title="1.2解析.html">解析</a></li>
+      <li><span>1.3　汽化和液化</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/1.3原卷.html" title="1.3原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/1.3解析.html" title="1.3解析.html">解析</a></li>
+      <li><span>1.4　升华和凝华</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/1.4原卷.html" title="1.4原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/1.4解析.html" title="1.4解析.html">解析</a></li>
+      <li><span>1.5　设计海水淡化装置</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/1.5原卷.html" title="1.5原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/1.5解析.html" title="1.5解析.html">解析</a></li>
+    </ul>
+  </section>
+  <section id="s4">
+    <h2>第二章　机械运动</h2>
+    <small>讲义.北师大版初中物理8上/2024新/HTML</small>
+    <ul>
+      <li><span>2.1　运动与静止</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/2.1原卷.html" title="2.1原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/2.1解析.html" title="2.1解析.html">解析</a></li>
+      <li><span>2.2　长度及其测量</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/2.2原卷.html" title="2.2原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/2.2解析.html" title="2.2解析.html">解析</a></li>
+      <li><span>2.3　比较物体运动的快慢</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/2.3原卷.html" title="2.3原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/2.3解析.html" title="2.3解析.html">解析</a></li>
+      <li><span>2.4　平均速度</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/2.4原卷.html" title="2.4原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/2.4解析.html" title="2.4解析.html">解析</a></li>
+      <li><span>2.5　平均速度的测量</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/2.5原卷.html" title="2.5原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/2.5解析.html" title="2.5解析.html">解析</a></li>
+    </ul>
+  </section>
+  <section id="s5">
+    <h2>第三章　声现象</h2>
+    <small>讲义.北师大版初中物理8上/2024新/HTML</small>
+    <ul>
+      <li><span>3.1　声音的产生与传播</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/3.1原卷.html" title="3.1原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/3.1解析.html" title="3.1解析.html">解析</a></li>
+      <li><span>3.2　声音的特性</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/3.2原卷.html" title="3.2原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/3.2解析.html" title="3.2解析.html">解析</a></li>
+      <li><span>3.3　制作隔音箱</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/3.3原卷.html" title="3.3原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/3.3解析.html" title="3.3解析.html">解析</a></li>
+      <li><span>3.4　声波的应用</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/3.4原卷.html" title="3.4原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/3.4解析.html" title="3.4解析.html">解析</a></li>
+    </ul>
+  </section>
+  <section id="s6">
+    <h2>第四章　光现象</h2>
+    <small>讲义.北师大版初中物理8上/2024新/HTML</small>
+    <ul>
+      <li><span>4.1　光的传播</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/4.1原卷.html" title="4.1原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/4.1解析.html" title="4.1解析.html">解析</a></li>
+      <li><span>4.2　光的反射</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/4.2原卷.html" title="4.2原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/4.2解析.html" title="4.2解析.html">解析</a></li>
+      <li><span>4.3　平面镜成像的特点</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/4.3原卷.html" title="4.3原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/4.3解析.html" title="4.3解析.html">解析</a></li>
+      <li><span>4.4　光的折射</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/4.4原卷.html" title="4.4原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/4.4解析.html" title="4.4解析.html">解析</a></li>
+      <li><span>4.5　设计舞台灯光秀</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/4.5原卷.html" title="4.5原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/4.5解析.html" title="4.5解析.html">解析</a></li>
+    </ul>
+  </section>
+  <section id="s7">
+    <h2>第五章　透镜及其应用</h2>
+    <small>讲义.北师大版初中物理8上/2024新/HTML</small>
+    <ul>
+      <li><span>5.1　透镜</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/5.1原卷.html" title="5.1原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/5.1解析.html" title="5.1解析.html">解析</a></li>
+      <li><span>5.2　凸透镜成像的规律</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/5.2原卷.html" title="5.2原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/5.2解析.html" title="5.2解析.html">解析</a></li>
+      <li><span>5.3　生活中的透镜</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/5.3原卷.html" title="5.3原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/5.3解析.html" title="5.3解析.html">解析</a></li>
+      <li><span>5.4　爱眼宣传公益行</span> <a href="讲义.北师大版初中物理8上/2024新/HTML/5.4原卷.html" title="5.4原卷.html">原卷</a> <a href="讲义.北师大版初中物理8上/2024新/HTML/5.4解析.html" title="5.4解析.html">解析</a></li>
+    </ul>
+  </section>
+  <section id="s8">
+    <h2>2.1 运动与静止 · 专题</h2>
+    <small>讲义.北师大版初中物理8上/2024新/课时2.1 运动与静止-2024-2025学年八年级物理同步学与练（北师大版2024）</small>
+    <ul>
+      <li><span></span> <a href="讲义.北师大版初中物理8上/2024新/课时2.1 运动与静止-2024-2025学年八年级物理同步学与练（北师大版2024）/index.html" title="index.html">专题目录</a></li>
+      <li><span></span> <a href="讲义.北师大版初中物理8上/2024新/课时2.1 运动与静止-2024-2025学年八年级物理同步学与练（北师大版2024）/课时2.1 运动与静止（互动练习）.html" title="课时2.1 运动与静止（互动练习）.html">课时2.1 运动与静止（互动练习）</a></li>
+      <li><span></span> <a href="讲义.北师大版初中物理8上/2024新/课时2.1 运动与静止-2024-2025学年八年级物理同步学与练（北师大版2024）/课时2.1 运动与静止（原卷版）-pandoc.html" title="课时2.1 运动与静止（原卷版）-pandoc.html">课时2.1 运动与静止（原卷版）-pandoc</a></li>
+      <li><span></span> <a href="讲义.北师大版初中物理8上/2024新/课时2.1 运动与静止-2024-2025学年八年级物理同步学与练（北师大版2024）/课时2.1 运动与静止（原卷版）.html" title="课时2.1 运动与静止（原卷版）.html">课时2.1 运动与静止（原卷版）</a></li>
+      <li><span></span> <a href="讲义.北师大版初中物理8上/2024新/课时2.1 运动与静止-2024-2025学年八年级物理同步学与练（北师大版2024）/课时2.1 运动与静止（解析版）.html" title="课时2.1 运动与静止（解析版）.html">课时2.1 运动与静止（解析版）</a></li>
+    </ul>
+  </section>
+  <section id="s9">
+    <h2>Fundamentals of Physics</h2>
+    <small>fundamental</small>
+    <ul>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/tutorial.html" title="tutorial.html">Fundamentals of Physics · Tutorial Index</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter01_tutorial.html" title="chapter01_tutorial.html">Chapter 1 — Measurement</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter02_tutorial.html" title="chapter02_tutorial.html">Chapter 2 — Motion Along a Straight Line</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter03_tutorial.html" title="chapter03_tutorial.html">Chapter 3 — Vectors</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter04_tutorial.html" title="chapter04_tutorial.html">Chapter 4 — Motion in Two and Three Dimensions</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter05_tutorial.html" title="chapter05_tutorial.html">Chapter 5 — Force and Motion I</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter06_tutorial.html" title="chapter06_tutorial.html">Chapter 6 — Force and Motion II</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter07_tutorial.html" title="chapter07_tutorial.html">Chapter 7 — Kinetic Energy and Work</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter08_tutorial.html" title="chapter08_tutorial.html">Chapter 8 — Potential Energy and Conservation of Energy</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter09_tutorial.html" title="chapter09_tutorial.html">Chapter 9 — Center of Mass and Linear Momentum</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter10_tutorial.html" title="chapter10_tutorial.html">Chapter 10 — Rotation</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter11_tutorial.html" title="chapter11_tutorial.html">Chapter 11 — Rolling, Torque, and Angular Momentum</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter12_tutorial.html" title="chapter12_tutorial.html">Chapter 12 — Equilibrium and Elasticity</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter13_tutorial.html" title="chapter13_tutorial.html">Chapter 13 — Gravitation</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter14_tutorial.html" title="chapter14_tutorial.html">Chapter 14 — Fluids</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter15_tutorial.html" title="chapter15_tutorial.html">Chapter 15 — Oscillations</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter16_tutorial.html" title="chapter16_tutorial.html">Chapter 16 — Waves I</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter17_tutorial.html" title="chapter17_tutorial.html">Chapter 17 — Waves II (Sound)</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter18_tutorial.html" title="chapter18_tutorial.html">Chapter 18 — Temperature, Heat, and the First Law of Thermodynamics</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter19_tutorial.html" title="chapter19_tutorial.html">Chapter 19 — The Kinetic Theory of Gases</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter20_tutorial.html" title="chapter20_tutorial.html">Chapter 20 — Entropy and the Second Law of Thermodynamics</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter21_tutorial.html" title="chapter21_tutorial.html">Chapter 21 — Coulomb’s Law</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter22_tutorial.html" title="chapter22_tutorial.html">Chapter 22 — Electric Fields</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter23_tutorial.html" title="chapter23_tutorial.html">Chapter 23 — Gauss’ Law</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter24_tutorial.html" title="chapter24_tutorial.html">Chapter 24 — Electric Potential</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter25_tutorial.html" title="chapter25_tutorial.html">Chapter 25 — Capacitance</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter26_tutorial.html" title="chapter26_tutorial.html">Chapter 26 — Current and Resistance</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter27_tutorial.html" title="chapter27_tutorial.html">Chapter 27 — Circuits</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter28_tutorial.html" title="chapter28_tutorial.html">Chapter 28 — Magnetic Fields</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter29_tutorial.html" title="chapter29_tutorial.html">Chapter 29 — Magnetic Fields Due to Currents</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter30_tutorial.html" title="chapter30_tutorial.html">Chapter 30 — Induction and Inductance</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter31_tutorial.html" title="chapter31_tutorial.html">Chapter 31 — Electromagnetic Oscillations and Alternating Current</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter32_tutorial.html" title="chapter32_tutorial.html">Chapter 32 — Maxwell’s Equations; Magnetism of Matter</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter33_tutorial.html" title="chapter33_tutorial.html">Chapter 33 — Electromagnetic Waves</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter34_tutorial.html" title="chapter34_tutorial.html">Chapter 34 — Images</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter35_tutorial.html" title="chapter35_tutorial.html">Chapter 35 — Interference</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter36_tutorial.html" title="chapter36_tutorial.html">Chapter 36 — Diffraction</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter37_tutorial.html" title="chapter37_tutorial.html">Chapter 37 — Relativity</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter38_tutorial.html" title="chapter38_tutorial.html">Chapter 38 — Photons and Matter Waves</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter39_tutorial.html" title="chapter39_tutorial.html">Chapter 39 — More About Matter Waves</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter40_tutorial.html" title="chapter40_tutorial.html">Chapter 40 — All About Atoms</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter41_tutorial.html" title="chapter41_tutorial.html">Chapter 41 — Conduction of Electricity in Solids</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter42_tutorial.html" title="chapter42_tutorial.html">Chapter 42 — Nuclear Physics</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter43_tutorial.html" title="chapter43_tutorial.html">Chapter 43 — Energy from the Nucleus</a></li>
+      <li><span></span> <a href="https://cghuisunshine.github.io/Physics/chapter44_tutorial.html" title="chapter44_tutorial.html">Chapter 44 — Quarks, Leptons, and the Big Bang</a></li>
+    </ul>
+  </section>
+</main>
+<script>
+  const search = document.querySelector('input');
+  const sections = document.querySelectorAll('section');
+  function filterPages() {
+    const term = search.value.trim().toLowerCase();
+    let count = 0;
+    sections.forEach(section => {
+      const heading = section.querySelector('h2').textContent;
+      const folder = section.querySelector('small').textContent;
+      section.querySelectorAll('li').forEach(item => {
+        const labels = [heading, folder, item.textContent, ...Array.from(item.querySelectorAll('a'), a => a.title)];
+        item.hidden = !labels.join(' ').toLowerCase().includes(term);
+        if (!item.hidden) count += item.querySelectorAll('a').length;
+      });
+      section.hidden = !section.querySelector('li:not([hidden])');
+      document.querySelector('nav a[href="#' + section.id + '"]').hidden = section.hidden;
+    });
+    document.querySelector('output').textContent = count ? '共 ' + count + ' 个页面' : '未找到匹配的页面，请换个关键词。';
+  }
+  search.hidden = false;
+  search.addEventListener('input', filterPages);
+  filterPages();
+</script>
 </body>
 </html>

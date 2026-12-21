@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="北师大版初中物理八年级上册教学大纲，含 2024 新版逐课目标、教学进度和旧版 40 讲附录。">
+  <meta name="theme-color" content="#123530">
+  <title>北师大版初中物理八年级上册教学大纲</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182a26;
+      --muted: #4c635b;
+      --green: #205644;
+      --hero: #123530;
+      --paper: #f6f5ee;
+      --surface: #fffef9;
+      --line: #dfe5da;
+      --wash: #edf2e9;
+      --lime: #d9ea9d;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1.5rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.75; }
+    h1, h2, h3, p, dl { margin: 0; }
+    a { color: var(--green); text-underline-offset: .2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid #487955; outline-offset: 4px; }
+    .skip {
+      position: fixed; z-index: 5; inset: .5rem auto auto .5rem;
+      background: var(--surface); padding: .5rem 1rem;
+      transform: translateY(-180%);
+    }
+    .skip:focus { transform: none; }
+    .frame { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .topbar-inner { min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { font-size: .9rem; font-weight: 750; letter-spacing: .04em; text-decoration: none; }
+    .brand::before {
+      content: ""; display: inline-block; width: 10px; height: 10px; margin-right: .72rem;
+      border: 2px solid currentColor; border-radius: 50%; background: var(--lime);
+    }
+    .print-button {
+      font: inherit; font-size: .875rem; font-weight: 650; cursor: pointer;
+      color: var(--green); background: transparent; border: 1px solid #b7c8bd;
+      border-radius: 7px; padding: .36rem .8rem;
+    }
+    .print-button:hover { background: var(--wash); }
+    .hero {
+      background: var(--hero); color: var(--surface);
+      position: relative; isolation: isolate; overflow: hidden;
+    }
+    .hero-inner { position: relative; padding-block: clamp(2.8rem, 6vw, 5.3rem) clamp(2.3rem, 5vw, 3.8rem); }
+    .hero::after {
+      content: ""; position: absolute; z-index: -1; inset: 0;
+      background-image: linear-gradient(#bfd59712 1px, transparent 1px),
+        linear-gradient(90deg, #bfd59712 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(90deg, transparent 44%, #000 100%);
+      pointer-events: none;
+    }
+    .hero-mark { position: absolute; right: 2%; top: 12%; width: 30%; height: 78%; z-index: -1; }
+    .hero-mark i {
+      position: absolute; width: 92%; height: 43%; top: 25%; left: 4%;
+      border: 1px solid #d9ea9d65; border-radius: 50%;
+    }
+    .hero-mark i:nth-child(1) { transform: rotate(-28deg); }
+    .hero-mark i:nth-child(2) { transform: rotate(31deg); }
+    .hero-mark i:nth-child(3) { transform: rotate(90deg); }
+    .hero-mark::after {
+      content: ""; position: absolute; left: 50%; top: 46.5%;
+      width: 10px; height: 10px; border-radius: 50%; background: var(--lime);
+      transform: translate(-50%, -50%);
+    }
+    .edition { color: var(--lime); font-size: .9rem; font-weight: 700; letter-spacing: .12em; }
+    h1 {
+      margin-top: .65rem; font-size: clamp(2.1rem, 5.1vw, 3.65rem);
+      font-weight: 800; letter-spacing: -.035em; line-height: 1.22;
+    }
+    .hero-copy { margin-top: 1rem; max-width: 38rem; color: #e1ece5; }
+    .facts { display: flex; flex-wrap: wrap; gap: .7rem 0; margin-top: 1.8rem; }
+    .facts dl { display: grid; gap: .1rem; padding-right: clamp(.8rem, 2vw, 1.65rem); }
+    .facts dl + dl { padding-left: clamp(.8rem, 2vw, 1.65rem); border-left: 1px solid #668477; }
+    .facts dt { grid-row: 2; font-size: .8rem; color: #c8dbd0; }
+    .facts dd { grid-row: 1; margin: 0; font-size: 1.55rem; line-height: 1.1; color: var(--lime); font-weight: 750; }
+    .facts dd span { margin-left: .18em; font-size: .78rem; font-weight: 650; }
+    .layout {
+      display: grid; grid-template-columns: 12rem minmax(0, 1fr);
+      align-items: start; gap: clamp(1.5rem, 4.6vw, 4rem);
+      padding-block: clamp(2rem, 4.5vw, 3.5rem) 3.5rem;
+    }
+    .sidebar {
+      position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem);
+      overflow: auto; padding: .25rem .35rem .5rem .3rem;
+    }
+    .nav-title { color: var(--muted); font-size: .84rem; font-weight: 750; margin-bottom: .7rem; }
+    .contents ul { list-style: none; margin: 0; padding: 0; }
+    .contents a {
+      display: block; color: var(--muted); font-size: .88rem; text-decoration: none;
+      padding: .33rem .55rem; border-radius: 5px; line-height: 1.45;
+    }
+    .contents a:hover, .contents a[aria-current] { background: var(--wash); color: var(--green); }
+    .contents .chapter-nav { margin-left: .55rem; border-left: 1px solid #cbd8cc; padding-left: .28rem; }
+    .chapter-nav a { font-size: .83rem; }
+    .mobile-menu { display: none; }
+    main > section + section { margin-top: clamp(2.25rem, 5vw, 3.75rem); }
+    h2 { font-size: clamp(1.45rem, 3vw, 1.95rem); font-weight: 800; line-height: 1.3; margin-bottom: 1.05rem; }
+    h3 {
+      margin-bottom: .7rem; border-left: 3px solid #749e76; padding-left: .7rem;
+      color: var(--green); font-size: 1.1rem; line-height: 1.4;
+    }
+    #lessons > section + section { margin-top: 1.75rem; }
+    .goals { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 0; padding: 0; }
+    .goals li {
+      background: var(--surface); border: 1px solid var(--line); border-top: 3px solid #96af82;
+      border-radius: 9px; padding: .95rem 1rem; color: var(--muted); font-size: .94rem;
+    }
+    .goals strong { display: block; margin-bottom: .25rem; color: var(--ink); font-size: 1rem; }
+    .table-shell {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .925rem; }
+    th, td { padding: .66rem .86rem; text-align: left; vertical-align: top; }
+    thead th { background: var(--wash); color: var(--green); font-size: .83rem; white-space: nowrap; }
+    tbody th { font-weight: 650; }
+    tbody tr + tr > * { border-top: 1px solid var(--line); }
+    .schedule tr > :nth-child(1), .lesson-table tr > :nth-child(1),
+    .schedule tr > :nth-child(3), .lesson-table tr > :nth-child(3),
+    .legacy tr > :nth-child(1) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .schedule tr > :nth-child(2), .lesson-table tr > :nth-child(2) { width: 25%; }
+    .legacy tr > :nth-child(2) { width: 38%; }
+    .assessment tbody th { width: 20%; }
+    .schedule tfoot :is(th, td) { background: var(--wash); border-top: 1px solid var(--line); }
+    .lesson-table a { font-weight: 700; }
+    code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: .92em; background: var(--wash); padding: .08em .32em; border-radius: 4px; white-space: nowrap; }
+    #legacy p { margin-bottom: 1rem; color: var(--muted); }
+    .footer { border-top: 1px solid var(--line); }
+    .footer .frame { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; padding-block: 1.15rem; font-size: .9rem; }
+    .sources { display: flex; gap: .55rem 1rem; flex-wrap: wrap; align-items: center; color: var(--muted); }
+    @media screen and (max-width: 870px) {
+      .frame { width: calc(100% - 40px); }
+      .layout { display: block; }
+      .sidebar { display: none; }
+      .mobile-menu { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 1.7rem; }
+      .mobile-menu summary { cursor: pointer; padding: .7rem 1rem; font-weight: 700; color: var(--green); }
+      .mobile-menu .contents { padding: 0 .45rem .5rem; }
+      .hero-mark { opacity: .38; }
+    }
+    @media screen and (max-width: 560px) {
+      .frame { width: calc(100% - 28px); }
+      .topbar-inner { min-height: 55px; }
+      .hero-inner { padding-inline: .25rem; }
+      .hero-copy { font-size: .94rem; }
+      .hero-mark { width: 56%; opacity: .2; right: -15%; }
+      .goals { grid-template-columns: 1fr; }
+      table { font-size: .865rem; }
+      th, td { padding: .6rem .44rem; }
+      .schedule tr > :nth-child(2), .lesson-table tr > :nth-child(2) { width: 26%; }
+      .assessment tbody th { width: 26%; }
+      .footer .frame { align-items: baseline; }
+    }
+    @page { size: A4; margin: 14mm; }
+    @media print {
+      :root { --ink: #182a26; --muted: #28322e; --paper: #fff; --surface: #fff; --wash: #edf2e9; }
+      body { font-size: 9pt; line-height: 1.45; }
+      .topbar, .sidebar, .mobile-menu, .hero-mark, .hero::after, .skip, .back-to-top { display: none; }
+      .frame { width: auto; }
+      .hero { background: none; color: var(--ink); border-bottom: 1px solid #aaa; }
+      .hero-inner { padding: 0 0 10pt; }
+      .hero-copy, .edition, .facts dt, .facts dd { color: var(--ink); }
+      h1 { font-size: 21pt; }
+      .facts { margin-top: .6rem; }
+      .facts dd { font-size: 13pt; }
+      .layout { display: block; padding: 12pt 0; }
+      main > section + section, #lessons > section + section { margin-top: 14pt; }
+      h2 { font-size: 14pt; margin-bottom: 7pt; }
+      h3 { font-size: 11pt; margin-bottom: 5pt; }
+      h2, h3, thead { break-after: avoid; }
+      .goals { gap: 5pt; }
+      .goals li { padding: 5pt 7pt; break-inside: avoid; font-size: 9pt; }
+      .goals strong { font-size: 9.5pt; }
+      .table-shell { border-radius: 0; overflow: visible; }
+      table { font-size: 8.75pt; }
+      th, td { padding: 4pt 6pt; }
+      thead th { font-size: 8.75pt; }
+      tr { break-inside: avoid; }
+      a { color: inherit; text-decoration: none; }
+      .footer .frame { padding: 6pt 0 0; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+  <header>
+    <div class="topbar">
+      <div class="frame topbar-inner">
+        <a class="brand" href="#top">八年级物理 · 上册</a>
+        <button class="print-button" type="button" id="print" hidden>打印 / 存为 PDF</button>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="frame hero-inner">
+        <div class="hero-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="edition">北师大版 · 2024 新版讲义</p>
+        <h1 aria-label="北师大版初中物理八年级上册教学大纲">八年级上册<br>物理教学大纲</h1>
+        <p class="hero-copy">面向初学物理的八年级学生。建议每课时 45 分钟，含分课教学与实践 30 课时、阶段与期末复习评价 4 课时。</p>
+        <div class="facts">
+          <dl><dt>章节</dt><dd>5<span>章</span></dd></dl>
+          <dl><dt>分课目标</dt><dd>23<span>节</span></dd></dl>
+          <dl><dt>建议总课时</dt><dd>34<span>课时</span></dd></dl>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="frame layout">
+    <aside class="sidebar">
+      <p class="nav-title">课程目录</p>
+      <nav class="contents" aria-label="课程目录">
+        <ul>
+          <li><a href="#goals">学期学习目标</a></li>
+          <li><a href="#schedule">教学进度</a></li>
+          <li>
+            <a href="#lessons">2024 新版分课目标</a>
+            <ul class="chapter-nav">
+            <li><a href="#chapter-1">物态及其变化</a></li>
+            <li><a href="#chapter-2">机械运动</a></li>
+            <li><a href="#chapter-3">声现象</a></li>
+            <li><a href="#chapter-4">光现象</a></li>
+            <li><a href="#chapter-5">透镜及其应用</a></li>
+            </ul>
+          </li>
+          <li><a href="#assessment">学习评价</a></li>
+          <li><a href="#legacy">旧版 40 讲附录</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <details class="mobile-menu">
+      <summary>课程目录</summary>
+      <nav class="contents" aria-label="课程目录">
+        <ul>
+          <li><a href="#goals">学期学习目标</a></li>
+          <li><a href="#schedule">教学进度</a></li>
+          <li>
+            <a href="#lessons">2024 新版分课目标</a>
+            <ul class="chapter-nav">
+            <li><a href="#chapter-1">物态及其变化</a></li>
+            <li><a href="#chapter-2">机械运动</a></li>
+            <li><a href="#chapter-3">声现象</a></li>
+            <li><a href="#chapter-4">光现象</a></li>
+            <li><a href="#chapter-5">透镜及其应用</a></li>
+            </ul>
+          </li>
+          <li><a href="#assessment">学习评价</a></li>
+          <li><a href="#legacy">旧版 40 讲附录</a></li>
+        </ul>
+      </nav>
+    </details>
+    <main id="main" tabindex="-1">
+<section id="goals" tabindex="-1" class="level2">
+<h2>学期学习目标</h2>
+<ul class="goals" role="list">
+<li><strong>解释现象</strong>运用物态变化、机械运动、声的产生与传播、光的传播与成像等知识，解释常见生活现象。</li>
+<li><strong>测量与计算</strong>正确使用温度计、刻度尺和停表，带单位记录数据，计算指定路段的平均速度，并从温度—时间、路程—时间图像中提取信息。</li>
+<li><strong>实验与作图</strong>根据实验记录归纳熔化、沸腾、光的反射、平面镜及凸透镜成像的特点。规范绘制反射、折射和简单成像光路图。</li>
+<li><strong>设计与表达</strong>完成海水淡化、隔音箱、舞台灯光和爱眼宣传四项实践，用原理、观察或数据说明设计选择。</li>
+</ul>
+</section>
+<section id="schedule" tabindex="-1" class="level2">
+<h2>教学进度</h2>
+<div class="table-shell">
+<table class="schedule" aria-label="教学进度">
+<thead>
+<tr>
+<th scope="col">课次</th>
+<th scope="col">单元</th>
+<th scope="col" style="text-align: right;">课时</th>
+<th scope="col">单元学习成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–7</td>
+<th scope="row"><a href="#chapter-1">第一章　物态及其变化</a></th>
+<td style="text-align: right;">7</td>
+<td>读温度计与物态变化图像，提交海水淡化装置方案</td>
+</tr>
+<tr>
+<td>8–13</td>
+<th scope="row"><a href="#chapter-2">第二章　机械运动</a></th>
+<td style="text-align: right;">6</td>
+<td>判断相对运动，完成分段平均速度测量记录</td>
+</tr>
+<tr>
+<td>14–18</td>
+<th scope="row"><a href="#chapter-3">第三章　声现象</a></th>
+<td style="text-align: right;">5</td>
+<td>解释声音的产生和传播，提交隔音材料对比记录</td>
+</tr>
+<tr>
+<td>19–20</td>
+<th scope="row">阶段复习与评价</th>
+<td style="text-align: right;">2</td>
+<td>完成第一至第三章概念、计算和实验数据题，并订正</td>
+</tr>
+<tr>
+<td>21–26</td>
+<th scope="row"><a href="#chapter-4">第四章　光现象</a></th>
+<td style="text-align: right;">6</td>
+<td>完成反射和折射作图，提交舞台灯光方案</td>
+</tr>
+<tr>
+<td>27–32</td>
+<th scope="row"><a href="#chapter-5">第五章　透镜及其应用</a></th>
+<td style="text-align: right;">6</td>
+<td>归纳凸透镜成像规律，用光路图解释视力矫正原理</td>
+</tr>
+<tr>
+<td>33–34</td>
+<th scope="row">期末复习与评价</th>
+<td style="text-align: right;">2</td>
+<td>完成跨章综合练习，集中订正作图、读图和实验题</td>
+</tr>
+
+</tbody>
+<tfoot><tr>
+<th scope="row">合计</th>
+<td></td>
+<td style="text-align: right;"><strong>34</strong></td>
+<td></td>
+</tr></tfoot>
+</table>
+</div>
+</section>
+<section id="lessons" tabindex="-1" class="level2">
+<h2>2024 新版分课目标</h2>
+<section id="chapter-1" tabindex="-1" class="level3">
+<h3>第一章　物态及其变化</h3>
+<div class="table-shell">
+<table class="lesson-table" aria-label="第一章 物态及其变化">
+<thead>
+<tr>
+<th scope="col">讲义</th>
+<th scope="col">课题</th>
+<th scope="col" style="text-align: right;">课时</th>
+<th scope="col">学习目标与任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B61.1%20%20%E7%89%A9%E6%80%81%E5%8F%98%E5%8C%96%20%E6%B8%A9%E5%BA%A6-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 1.1 讲义目录">1.1</a></td>
+<th scope="row">物态变化　温度</th>
+<td style="text-align: right;">1</td>
+<td>区分固、液、气三态。根据量程和分度值选用温度计，正确测量并以 °C
+记录。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B61.2%20%E7%86%94%E5%8C%96%E5%92%8C%E5%87%9D%E5%9B%BA-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 1.2 讲义目录">1.2</a></td>
+<th scope="row">熔化和凝固</th>
+<td style="text-align: right;">2</td>
+<td>说明熔化吸热、凝固放热。记录海波与蜂蜡熔化过程中的温度，画图比较晶体和非晶体的熔化特点。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B61.3%20%E6%B1%BD%E5%8C%96%E5%92%8C%E6%B6%B2%E5%8C%96-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 1.3 讲义目录">1.3</a></td>
+<th scope="row">汽化和液化</th>
+<td style="text-align: right;">2</td>
+<td>区分蒸发与沸腾，解释影响蒸发快慢的因素和液化现象。探究水沸腾前后的温度变化。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B61.4%20%E5%8D%87%E5%8D%8E%E5%92%8C%E5%87%9D%E5%8D%8E-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 1.4 讲义目录">1.4</a></td>
+<th scope="row">升华和凝华</th>
+<td style="text-align: right;">1</td>
+<td>根据物态变化的起点与终点判断升华或凝华，解释冰冻衣物变干、霜形成等现象及吸放热。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B61.5%20%E8%AE%BE%E8%AE%A1%E6%B5%B7%E6%B0%B4%E6%B7%A1%E5%8C%96%E8%A3%85%E7%BD%AE-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 1.5 讲义目录">1.5</a></td>
+<th scope="row">设计海水淡化装置</th>
+<td style="text-align: right;">1</td>
+<td>用物态变化解释水循环中的现象。画出蒸发、冷凝和收集装置的示意图，并试验简易模型。</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="chapter-2" tabindex="-1" class="level3">
+<h3>第二章　机械运动</h3>
+<div class="table-shell">
+<table class="lesson-table" aria-label="第二章 机械运动">
+<thead>
+<tr>
+<th scope="col">讲义</th>
+<th scope="col">课题</th>
+<th scope="col" style="text-align: right;">课时</th>
+<th scope="col">学习目标与任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B62.1%20%E8%BF%90%E5%8A%A8%E4%B8%8E%E9%9D%99%E6%AD%A2-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 2.1 讲义目录">2.1</a></td>
+<th scope="row">运动与静止</th>
+<td style="text-align: right;">1</td>
+<td>选择参照物，根据物体相对参照物的位置变化判断运动或静止，举例说明运动的相对性。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B62.2%20%E9%95%BF%E5%BA%A6%E5%8F%8A%E5%85%B6%E6%B5%8B%E9%87%8F-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 2.2 讲义目录">2.2</a></td>
+<th scope="row">长度及其测量</th>
+<td style="text-align: right;">1</td>
+<td>换算常用长度单位，正确读刻度尺并记录结果。通过多次测量取平均值减小随机误差。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B62.3%E6%AF%94%E8%BE%83%E7%89%A9%E4%BD%93%E8%BF%90%E5%8A%A8%E7%9A%84%E5%BF%AB%E6%85%A2-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 2.3 讲义目录">2.3</a></td>
+<th scope="row">比较物体运动的快慢</th>
+<td style="text-align: right;">1</td>
+<td>用相同时间比路程、相同路程比时间。使用停表，应用
+<code>v = s/t</code> 计算，并换算 m/s 与 km/h。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B62.4%E5%B9%B3%E5%9D%87%E9%80%9F%E5%BA%A6-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 2.4 讲义目录">2.4</a></td>
+<th scope="row">平均速度</th>
+<td style="text-align: right;">1</td>
+<td>区分匀速与变速直线运动、平均速度与瞬时速度。读路程—时间图，用指定区间的总路程除以总时间。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B62.5%E5%B9%B3%E5%9D%87%E9%80%9F%E5%BA%A6%E7%9A%84%E6%B5%8B%E9%87%8F-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 2.5 讲义目录">2.5</a></td>
+<th scope="row">平均速度的测量</th>
+<td style="text-align: right;">2</td>
+<td>测量小车各段的路程和时间，计算分段与全程平均速度，绘制路程—时间图并分析测量误差。</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="chapter-3" tabindex="-1" class="level3">
+<h3>第三章　声现象</h3>
+<div class="table-shell">
+<table class="lesson-table" aria-label="第三章 声现象">
+<thead>
+<tr>
+<th scope="col">讲义</th>
+<th scope="col">课题</th>
+<th scope="col" style="text-align: right;">课时</th>
+<th scope="col">学习目标与任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B63.1%20%E5%A3%B0%E9%9F%B3%E7%9A%84%E4%BA%A7%E7%94%9F%E4%B8%8E%E4%BC%A0%E6%92%AD-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 3.1 讲义目录">3.1</a></td>
+<th scope="row">声音的产生与传播</th>
+<td style="text-align: right;">1</td>
+<td>通过振动实验解释发声，说明声音传播需要介质，并根据声速与回声往返时间估算距离。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B63.2%20%E5%A3%B0%E9%9F%B3%E7%9A%84%E7%89%B9%E6%80%A7-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 3.2 讲义目录">3.2</a></td>
+<th scope="row">声音的特性</th>
+<td style="text-align: right;">1</td>
+<td>从声音或波形区分音调、响度、音色。通过控制变量实验说明频率与音调、振幅与响度的关系。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B63.3%20%E5%88%B6%E4%BD%9C%E9%9A%94%E9%9F%B3%E7%AE%B1-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 3.3 讲义目录">3.3</a></td>
+<th scope="row">制作隔音箱</th>
+<td style="text-align: right;">2</td>
+<td>从声源、传播途径和接收处说明降噪方法。在声源和测量位置一致的条件下比较材料的隔音效果，并据测量结果改进箱体。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B63.4%20%E5%A3%B0%E6%B3%A2%E7%9A%84%E5%BA%94%E7%94%A8-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 3.4 讲义目录">3.4</a></td>
+<th scope="row">声波的应用</th>
+<td style="text-align: right;">1</td>
+<td>识别超声波和次声波，以声呐、超声清洗等实例说明声可传递信息或能量。</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="chapter-4" tabindex="-1" class="level3">
+<h3>第四章　光现象</h3>
+<div class="table-shell">
+<table class="lesson-table" aria-label="第四章 光现象">
+<thead>
+<tr>
+<th scope="col">讲义</th>
+<th scope="col">课题</th>
+<th scope="col" style="text-align: right;">课时</th>
+<th scope="col">学习目标与任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B64.1%20%E5%85%89%E7%9A%84%E4%BC%A0%E6%92%AD-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E4%B8%8A%E5%86%8C%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 4.1 讲义目录">4.1</a></td>
+<th scope="row">光的传播</th>
+<td style="text-align: right;">1</td>
+<td>用光线表示光在同种均匀介质中的传播路径，解释影子、小孔成像等现象。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B64.2%20%E5%85%89%E7%9A%84%E5%8F%8D%E5%B0%84-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 4.2 讲义目录">4.2</a></td>
+<th scope="row">光的反射</th>
+<td style="text-align: right;">1</td>
+<td>测量入射角与反射角，归纳反射定律。根据法线作图，区分镜面反射和漫反射。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B64.3%E5%B9%B3%E9%9D%A2%E9%95%9C%E6%88%90%E5%83%8F%E7%9A%84%E7%89%B9%E7%82%B9-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 4.3 讲义目录">4.3</a></td>
+<th scope="row">平面镜成像的特点</th>
+<td style="text-align: right;">1</td>
+<td>用玻璃板和等大替代物确定像的位置，验证像与物关于镜面对称，并用光屏检验虚像。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B64.4%20%E5%85%89%E7%9A%84%E6%8A%98%E5%B0%84-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 4.4 讲义目录">4.4</a></td>
+<th scope="row">光的折射</th>
+<td style="text-align: right;">1</td>
+<td>观察光在空气与水的界面斜射时的折射，画出折射光线，并解释水底看起来较浅等现象。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B64.5%20%E8%AE%BE%E8%AE%A1%E8%88%9E%E5%8F%B0%E7%81%AF%E5%85%89%E7%A7%80-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 4.5 讲义目录">4.5</a></td>
+<th scope="row">设计舞台灯光秀</th>
+<td style="text-align: right;">2</td>
+<td>观察白光色散和红、绿、蓝色光混合，预测物体在不同色光下的颜色，并验证舞台配色方案。</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="chapter-5" tabindex="-1" class="level3">
+<h3>第五章　透镜及其应用</h3>
+<div class="table-shell">
+<table class="lesson-table" aria-label="第五章 透镜及其应用">
+<thead>
+<tr>
+<th scope="col">讲义</th>
+<th scope="col">课题</th>
+<th scope="col" style="text-align: right;">课时</th>
+<th scope="col">学习目标与任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B65.1%20%E9%80%8F%E9%95%9C%EF%BC%881%EF%BC%89-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 5.1 讲义目录">5.1</a></td>
+<th scope="row">透镜</th>
+<td style="text-align: right;">1</td>
+<td>区分凸透镜和凹透镜，识别主光轴、光心、焦点和焦距，画出典型光路。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B65.2%20%E5%87%B8%E9%80%8F%E9%95%9C%E6%88%90%E5%83%8F%E7%9A%84%E8%A7%84%E5%BE%8B-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 5.2 讲义目录">5.2</a></td>
+<th scope="row">凸透镜成像的规律</th>
+<td style="text-align: right;">2</td>
+<td>改变物距并记录像距和像的性质。以一倍、二倍焦距为界归纳成像规律，区分实像与虚像。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B65.3%20%E7%94%9F%E6%B4%BB%E4%B8%AD%E7%9A%84%E9%80%8F%E9%95%9C-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 5.3 讲义目录">5.3</a></td>
+<th scope="row">生活中的透镜</th>
+<td style="text-align: right;">1</td>
+<td>运用成像规律解释照相机、投影仪和放大镜的工作原理，判断像的大小、正倒与虚实。</td>
+</tr>
+<tr>
+<td><a href="./2024%E6%96%B0/%E8%AF%BE%E6%97%B65.4%20%E7%88%B1%E7%9C%BC%E5%AE%A3%E4%BC%A0%E5%85%AC%E7%9B%8A%E8%A1%8C-2024-2025%E5%AD%A6%E5%B9%B4%E5%85%AB%E5%B9%B4%E7%BA%A7%E7%89%A9%E7%90%86%E5%90%8C%E6%AD%A5%E5%AD%A6%E4%B8%8E%E7%BB%83%EF%BC%88%E5%8C%97%E5%B8%88%E5%A4%A7%E7%89%882024%EF%BC%89/" aria-label="打开 5.4 讲义目录">5.4</a></td>
+<th scope="row">爱眼宣传公益行</th>
+<td style="text-align: right;">2</td>
+<td>用眼球模型说明晶状体调节，画出近视、远视及其矫正的简图，制作护眼宣传作品。</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="assessment" tabindex="-1" class="level2">
+<h2>学习评价</h2>
+<div class="table-shell">
+<table class="assessment" aria-label="学习评价">
+<thead>
+<tr>
+<th scope="col">评价内容</th>
+<th scope="col">检查方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">概念与应用</th>
+<td>用讲义原卷版完成课后练习，订正时结合解析版说明关键条件、计算过程或作图依据。</td>
+</tr>
+<tr>
+<th scope="row">实验与数据</th>
+<td>检查温度读数、平均速度测量、平面镜或凸透镜实验记录。数据应标明单位，图表应有清楚的标注，结论应有观测依据。</td>
+</tr>
+<tr>
+<th scope="row">实践项目</th>
+<td>检查方案图、测试记录和修改说明。爱眼宣传作品检查眼球成像、矫正图和文字解释是否一致。</td>
+</tr>
+<tr>
+<th scope="row">阶段与期末评价</th>
+<td>阶段评价覆盖第一至第三章，期末评价覆盖五章。题型包括现象解释、单位换算与计算、图像和光路图、实验与设计。</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="legacy" tabindex="-1" class="level2">
+<h2>附录　旧版 40 讲教学安排</h2>
+<p>按照旧版讲号阅读知识讲解并完成巩固练习。成对的基础讲与提高讲可按学生掌握情况连续安排，每章末使用对应的全章复习材料。</p>
+<div class="table-shell">
+<table class="legacy" aria-label="旧版 40 讲教学安排">
+<thead>
+<tr>
+<th scope="col">讲号</th>
+<th scope="col">主题</th>
+<th scope="col">教学重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<th scope="row">物态变化　温度</th>
+<td>三态特征、摄氏温度、温度计的使用</td>
+</tr>
+<tr>
+<td>02–03</td>
+<th scope="row">熔化和凝固</th>
+<td>吸放热、熔点、晶体和非晶体、温度—时间图像</td>
+</tr>
+<tr>
+<td>04–05</td>
+<th scope="row">汽化和液化</th>
+<td>蒸发快慢、水的沸腾实验、液化方式</td>
+</tr>
+<tr>
+<td>06–07</td>
+<th scope="row">升华和凝华</th>
+<td>固态与气态直接转化的判别和现象解释</td>
+</tr>
+<tr>
+<td>08</td>
+<th scope="row">生活和技术中的物态变化</th>
+<td>水循环及生活、技术实例</td>
+</tr>
+<tr>
+<td>09–10</td>
+<th scope="row">《物态及其变化》全章复习与巩固</th>
+<td>六种物态变化、图像和吸放热</td>
+</tr>
+<tr>
+<td>11</td>
+<th scope="row">物体的尺度及其测量</th>
+<td>长度单位、刻度尺读数、测量误差</td>
+</tr>
+<tr>
+<td>12</td>
+<th scope="row">物体的质量及其测量</th>
+<td>质量及其单位、托盘天平的使用</td>
+</tr>
+<tr>
+<td>13–14</td>
+<th scope="row">物质的密度　新材料及其应用</th>
+<td>用 <code>ρ = m/V</code> 计算密度，测量体积，联系材料特性与用途</td>
+</tr>
+<tr>
+<td>15–16</td>
+<th scope="row">《物质世界的尺度、质量和密度》全章复习与巩固</th>
+<td>长度、质量和体积的测量，密度计算</td>
+</tr>
+<tr>
+<td>17</td>
+<th scope="row">运动与静止</th>
+<td>参照物和运动的相对性</td>
+</tr>
+<tr>
+<td>18–19</td>
+<th scope="row">探究——比较物体运动的快慢</th>
+<td>比较方法、速度计算、单位换算</td>
+</tr>
+<tr>
+<td>20</td>
+<th scope="row">平均速度的测量</th>
+<td>测量路程与时间，计算分段和全程平均速度</td>
+</tr>
+<tr>
+<td>21–22</td>
+<th scope="row">《物质的简单运动》全章复习与巩固</th>
+<td>参照物判断、速度计算和实验数据处理</td>
+</tr>
+<tr>
+<td>23</td>
+<th scope="row">声音的产生与传播</th>
+<td>振动、介质、声速与回声</td>
+</tr>
+<tr>
+<td>24–25</td>
+<th scope="row">乐音</th>
+<td>音调、响度、音色及其辨析</td>
+</tr>
+<tr>
+<td>26–27</td>
+<th scope="row">噪声与环保　声现象的应用</th>
+<td>控制噪声的途径、声音传递信息和能量</td>
+</tr>
+<tr>
+<td>28–29</td>
+<th scope="row">《声现象》全章复习与巩固</th>
+<td>声音特性、实验现象、降噪和声学应用</td>
+</tr>
+<tr>
+<td>30</td>
+<th scope="row">光的直线传播</th>
+<td>直线传播的条件及现象解释</td>
+</tr>
+<tr>
+<td>31–32</td>
+<th scope="row">光的反射</th>
+<td>反射定律、光路图、镜面反射与漫反射</td>
+</tr>
+<tr>
+<td>33–34</td>
+<th scope="row">探究——平面镜成像的特点</th>
+<td>实验设计、虚像判断和对称作图</td>
+</tr>
+<tr>
+<td>35–36</td>
+<th scope="row">光的折射</th>
+<td>折射特点、光路图和生活实例</td>
+</tr>
+<tr>
+<td>37–38</td>
+<th scope="row">物体的颜色</th>
+<td>光的色散、色光混合、物体的颜色</td>
+</tr>
+<tr>
+<td>39–40</td>
+<th scope="row">《光现象》全章复习与巩固</th>
+<td>传播、反射、平面镜成像、折射和颜色综合应用</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+    </main>
+  </div>
+  <footer class="footer">
+    <div class="frame">
+      <div class="sources">
+        <span>配套讲义</span>
+        <a href="./2024%E6%96%B0/">2024 新版</a>
+        <a href="./%E6%97%A7%E7%89%88/">旧版</a>
+      </div>
+      <a class="back-to-top" href="#top">返回顶部 ↑</a>
+    </div>
+  </footer>
+  <script>
+    const printButton = document.getElementById("print");
+    printButton.hidden = false;
+    printButton.addEventListener("click", () => window.print());
+
+    const mobileMenu = document.querySelector(".mobile-menu");
+    const contentsLinks = document.querySelectorAll(".contents a");
+    function highlightDestination() {
+      for (const link of contentsLinks) {
+        if (link.hash === location.hash) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    }
+    mobileMenu.addEventListener("click", (event) => {
+      const link = event.target.closest("a");
+      if (!link) return;
+      mobileMenu.open = false;
+      document.querySelector(link.hash)?.focus({ preventScroll: true });
+    });
+    window.addEventListener("hashchange", highlightDestination);
+    highlightDestination();
+  </script>
+</body>
+</html>
