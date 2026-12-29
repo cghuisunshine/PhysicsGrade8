@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九年级物理 · 总目录 | 北师大版</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #f5f5ef;
+  color: #153548;
+  font: 16px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { width: min(1080px, 92%); margin: auto; padding: clamp(26px, 6vh, 70px) 0 }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 2px solid }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(30px, 5vw, 54px); letter-spacing: .035em }
+header p { color: #476071; font-size: 15px }
+section {
+  --ink: #00695f;
+  --paper: #e4f2ed;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 6%;
+  align-items: center;
+  padding: 32px 0;
+  border-bottom: 1px solid #becac9;
+}
+section:nth-of-type(even) { --ink: #9c4527; --paper: #fae9dc }
+.summary { display: flex; align-items: center; gap: clamp(16px, 3vw, 32px) }
+canvas {
+  width: 36%;
+  height: auto;
+  background-color: var(--paper);
+  background-image: linear-gradient(#1535480e 1px, transparent 1px), linear-gradient(90deg, #1535480e 1px, transparent 1px);
+  background-size: 16px 16px;
+  border-radius: 8px;
+}
+.chapter { font-weight: 650; color: var(--ink); letter-spacing: .1em }
+h2 { font-size: clamp(25px, 3vw, 36px); line-height: 1.35; margin: 6px 0 10px }
+.topics, small { font-size: 15px; color: #4e6370 }
+nav { display: grid; gap: 8px }
+a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 10px 16px;
+  background: white;
+  border: 1px solid #d4ddda;
+  border-radius: 7px;
+  color: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+a:hover, a:focus-visible { background: var(--paper); border-color: var(--ink) }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+small { font-weight: 400 }
+a::after { content: "→"; color: var(--ink); font-size: 21px; margin-left: auto }
+@media (max-width: 820px) {
+  section { grid-template-columns: 1fr; gap: 20px; padding: 24px 0 }
+  canvas { width: min(30%, 148px) }
+  .summary { gap: 18px }
+  a { padding: 8px 12px; gap: 10px; font-size: 16px }
+}
+@media (max-width: 460px) {
+  header { display: block; padding-bottom: 12px }
+  .topics, small { font-size: 14px }
+  canvas { width: 28% }
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>九年级物理</h1><p>北师大版 · 全一册 · 总目录</p></header>
+
+<!-- 新增章节时，按章号复制一段 section，更新标题、主题、讲次和链接。插图 canvas 可省略。 -->
+<section aria-labelledby="chapter13">
+  <div class="summary">
+    <canvas id="circuit" width="400" height="320" aria-hidden="true"></canvas>
+    <div>
+      <p class="chapter">第十三章</p>
+      <h2 id="chapter13">简单电路</h2>
+      <p class="topics">静电 · 串联与并联 · 电流与电压</p>
+    </div>
+  </div>
+  <nav aria-label="第十三章">
+    <a href="chapter13_tutorial.html">互动教程 <small>实验与测验</small></a>
+    <a href="chapter13_lectures_10-23.html">双语讲义 <small>第 10–23 讲 · 配套视频</small></a>
+    <a href="chapter13_slides.html">双语课件 <small>中英教材与教师提示</small></a>
+  </nav>
+</section>
+
+<section aria-labelledby="chapter17">
+  <div class="summary">
+    <canvas id="magnet" width="400" height="320" aria-hidden="true"></canvas>
+    <div>
+      <p class="chapter">第十七章</p>
+      <h2 id="chapter17">电磁相互作用</h2>
+      <p class="topics">磁场 · 电磁铁 · 电动机与发电机</p>
+    </div>
+  </div>
+  <nav aria-label="第十七章">
+    <a href="chapter17_tutorial.html">互动教程 <small>实验与测验</small></a>
+    <a href="chapter17_lectures_42-46.html">双语讲义 <small>第 42–46 讲 · 配套视频</small></a>
+    <a href="chapter17_slides.html">双语课件 <small>中英教材与教师提示</small></a>
+  </nav>
+</section>
+</main>
+<script>
+function diagram(id) {
+  const ctx = document.getElementById(id).getContext("2d")
+  ctx.scale(2, 2)
+  ctx.lineCap = "round"
+  ctx.lineJoin = "round"
+  ctx.lineWidth = 2.5
+  ctx.strokeStyle = "#153548"
+  return ctx
+}
+
+function drawCircuit() {
+  const ctx = diagram("circuit")
+  ctx.beginPath()
+  ctx.moveTo(96, 128)
+  ctx.lineTo(32, 128)
+  ctx.lineTo(32, 36)
+  ctx.lineTo(80, 36)
+  ctx.moveTo(120, 36)
+  ctx.lineTo(168, 36)
+  ctx.lineTo(168, 128)
+  ctx.lineTo(104, 128)
+  ctx.moveTo(96, 110)
+  ctx.lineTo(96, 146)
+  ctx.moveTo(104, 119)
+  ctx.lineTo(104, 137)
+  ctx.stroke()
+
+  ctx.strokeStyle = "#00695f"
+  ctx.beginPath()
+  ctx.arc(100, 36, 20, 0, Math.PI * 2)
+  ctx.moveTo(86, 22)
+  ctx.lineTo(114, 50)
+  ctx.moveTo(86, 50)
+  ctx.lineTo(114, 22)
+  ctx.stroke()
+}
+
+function drawMagnet() {
+  const ctx = diagram("magnet")
+  ctx.lineWidth = 1.6
+  for (const side of [-1, 1]) {
+    for (const height of [42, 68]) {
+      const y = 80 + side * height
+      ctx.beginPath()
+      ctx.moveTo(58, 80)
+      ctx.bezierCurveTo(6, 80, 8, y, 100, y)
+      ctx.bezierCurveTo(192, y, 194, 80, 142, 80)
+      ctx.moveTo(94, y - 5)
+      ctx.lineTo(101, y)
+      ctx.lineTo(94, y + 5)
+      ctx.stroke()
+    }
+  }
+  ctx.fillStyle = "#b4482e"
+  ctx.fillRect(50, 63, 50, 34)
+  ctx.fillStyle = "#194963"
+  ctx.fillRect(100, 63, 50, 34)
+  ctx.fillStyle = "white"
+  ctx.font = "bold 19px system-ui"
+  ctx.textAlign = "center"
+  ctx.fillText("N", 75, 87)
+  ctx.fillText("S", 125, 87)
+}
+
+drawCircuit()
+drawMagnet()
+</script>
+</body>
+</html>

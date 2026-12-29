@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十七章　电磁相互作用｜九年级物理</title>
+<style>
+:root{--ink:#173447;--blue:#135d83;--teal:#007666;--line:#d6e2e7;--paper:#f5f8fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 system-ui,"PingFang SC",sans-serif}
+header{background:#102e43;color:white}
+header>div,main{max-width:1170px;margin:auto;padding:28px 32px}
+[hidden]{display:none!important}
+header small{color:#a4e2d7;font-weight:600;letter-spacing:.1em}
+h1{font-size:clamp(25px,4vw,38px);margin:3px 0 12px;line-height:1.4}
+button,select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;background:white;padding:7px 14px;color:inherit;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed=true],button[aria-current]{background:var(--blue);color:white;border-color:var(--blue)}
+header button{background:transparent;color:#dcecf6;border-color:#537084}
+header button[aria-pressed=true]{background:#ebf8f8;color:var(--ink)}
+main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:36px;align-items:start}
+nav{position:sticky;top:18px;display:grid;gap:6px}
+nav button{text-align:left;background:transparent;border-color:transparent;line-height:1.6}
+nav span{font-size:15px;color:var(--teal);padding:8px 12px}
+section{background:white;padding:clamp(18px,4vw,42px);border:1px solid var(--line);border-radius:15px;margin-bottom:28px;scroll-margin-top:20px}
+h2{margin:0;font-size:clamp(22px,3vw,29px);line-height:1.5}
+h3{font-size:20px;line-height:1.55;color:var(--blue);margin:26px 0 6px}
+p,ul,ol{margin:8px 0 14px}
+ul,ol{padding-left:1.5em}
+strong{color:var(--teal)}
+.lab{background:#eef6f8;padding:18px;border-radius:12px;margin:24px 0}
+.lab h3{margin-top:0;color:var(--ink)}
+canvas{width:100%;max-width:560px;display:block;margin:10px auto}
+.controls,.pager{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.controls label{font-size:15px;display:flex;align-items:center;gap:6px}
+.lab output{display:block;color:#075f58;margin-top:12px;font-weight:600}
+fieldset{padding:16px 0 0;border:0;border-top:1px solid var(--line);margin:28px 0 0;min-width:0}
+legend{padding:0 12px 0 0;font-weight:bold;color:var(--teal)}
+fieldset button{text-align:left}
+.feedback{font-size:16px;margin-top:8px;color:#923b23}
+.feedback.correct{color:var(--teal)}
+.pager{justify-content:space-between}
+.pager button:disabled{opacity:.45;cursor:default}
+.slides main{display:block;max-width:920px}
+.slides nav{position:static;display:flex;flex-wrap:wrap;margin-bottom:16px}
+.slides section>h2{margin-bottom:20px}
+.slides section{min-height:360px}
+.slides .pager{position:sticky;bottom:0;background:var(--paper);padding:10px 0}
+@media(max-width:820px){
+header>div,main{padding:18px 14px}
+main{display:block}
+nav{position:static;display:flex;flex-wrap:wrap;margin-bottom:15px;gap:4px}
+nav button{background:white;border-color:var(--line);padding:5px 9px}
+body{font-size:16px}
+.lab{padding:12px}
+}
+@media print{
+section[hidden],section>[hidden]{display:block!important}
+nav,header button,.pager,.controls,fieldset button{display:none!important}
+body,header{background:white;color:black}
+main{display:block}
+section{border:0;padding:0;break-before:page}
+.lab,fieldset{break-inside:avoid}
+}
+nav a.all-chapters{color:var(--teal);font-weight:600;padding:8px 12px;text-decoration:none}
+nav a.all-chapters:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header><div>
+<small>北师大版 · 九年级物理</small>
+<h1>第十七章　电磁相互作用</h1>
+<div class="controls" id="modes">
+<button aria-pressed="true">互动学习</button>
+<button aria-pressed="false">逐页讲解</button>
+<button aria-pressed="false">全文阅读</button>
+</div>
+</div></header>
+<main>
+<nav aria-label="章节目录">
+<a class="all-chapters" href="index.html">← 总目录</a>
+<span id="score" aria-live="polite"></span></nav>
+<div id="lessons">
+    <section>
+      <h2>17.1 磁现象、磁场</h2>
+      <h3>为什么磁铁能隔着纸吸引铁钉？</h3>
+      <p>磁体周围存在<strong>磁场</strong>。磁场能对其中的磁体施加力。磁体吸引铁、钴、镍等物质的性质叫磁性，磁性最强的部位叫磁极。自由转动的磁针静止时，指北的一端叫北极（N），指南的一端叫南极（S）。</p>
+      <ul>
+        <li>同名磁极相斥，异名磁极相吸。把条形磁体折成两段，每段仍有 N、S 两极。</li>
+        <li>铁钉靠近磁体会获得磁性，这叫<strong>磁化</strong>。移开磁体，软铁容易失去磁性，钢较容易保留磁性。</li>
+      </ul>
+      <h3>怎样读磁感线？</h3>
+      <p>在磁体周围撒铁屑，轻敲纸板，铁屑排列显示磁场的分布。再用小磁针判断方向。小磁针静止时 N 极所指的方向就是该点的磁场方向。 磁感线是描述磁场的假想曲线。沿曲线的切线看方向，线越密表示磁场越强。磁感线闭合、不相交，磁体外部从 N 到 S，内部从 S 到 N。</p>
+      <h3>例题　指南针为什么指北？</h3>
+      <p>地球周围有地磁场。地理北极附近是地磁南极，吸引小磁针的 N 极。地磁两极与地理两极并不重合，指南针的指向与地理南北方向通常有偏差。沈括很早就记载了这一现象。</p>
+    </section>
+
+    <section>
+      <h2>17.2 电流周围的磁场</h2>
+      <h3>奥斯特实验</h3>
+      <p>先让直导线沿南北方向平行放在小磁针上方。短时通电，磁针偏转。断电后磁针逐渐回到原来的方向。保持导线位置，反接电源，偏转方向改变。这说明<strong>电流周围存在磁场</strong>，磁场方向与电流方向有关。</p>
+      <h3>右手螺旋定则</h3>
+      <ul>
+        <li>直导线。右手拇指指向电流方向，弯曲的四指指向环绕导线的磁场方向。电流垂直纸面向外时，磁场沿逆时针方向环绕。</li>
+        <li>螺线管。右手四指沿线圈中电流的方向弯曲，拇指指向螺线管的 N 极。通电螺线管的磁场与条形磁体的磁场相似。</li>
+      </ul>
+      <h3>例题　从端面判断磁极</h3>
+      <p>正对螺线管的一端观察，电流沿逆时针方向绕行。用右手跟着电流握住线圈，大拇指朝向自己，眼前这一端就是 N 极。反接电源后，这一端变成 S 极。</p>
+    </section>
+
+    <section>
+      <h2>17.3 跨学科实践　电磁铁及其应用</h2>
+      <h3>怎样让电磁铁吸起更多铁钉？</h3>
+      <p>在螺线管中插入软铁芯，通电时铁芯被磁化，磁场增强。断电后磁性迅速减弱。电磁起重机利用这一特点装卸钢材。 用吸起的同种大头针数量比较磁性强弱。每次保持接触位置和通电时间相同，重复测量。</p>
+      <ul>
+        <li>研究电流大小。固定线圈和铁芯，用滑动变阻器调节电流，读出电流表的示数。电流越大，磁性越强。</li>
+        <li>研究线圈匝数。把外形和铁芯相同、匝数不同的两个电磁铁串联，使电流相等。匝数越多，磁性越强。</li>
+      </ul>
+      <h3>实践　设计电梯超载报警模型</h3>
+      <p>电磁继电器用控制电路中的电磁铁带动衔铁，切换工作电路的触点。线圈断电时，弹簧让衔铁复位。此时接通的触点叫常闭触点，断开的叫常开触点。</p>
+      <ol>
+        <li>用低压电池做模型。让载荷超过设定值时，压力开关闭合，接通继电器线圈。</li>
+        <li>把模拟电梯的电动机接在常闭支路，把报警灯接在常开支路。超载时衔铁吸合，电动机停转，报警灯亮。</li>
+        <li>分别测试正常载荷、超载和卸载后的状态。若超载时电动机仍转，检查压力开关是否闭合以及电动机是否接错触点。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>17.4 电动机</h2>
+      <h3>通电导体为什么会动？</h3>
+      <p>把直导体放在磁场中，接通电源，观察导体的运动。保持磁场不变，反转电流，受力方向反转。只调换磁极也有同样效果。两者同时反转，受力方向保持原样。 电流方向与磁场方向垂直时，伸开左手，让磁感线穿入掌心，四指指向电流方向，与四指垂直的拇指指向导体受力方向。</p>
+      <h3>线圈怎样连续转动？</h3>
+      <p>线圈两侧的电流方向相反，受力方向也相反，形成使线圈转动的作用。到达平衡位置时，两侧的力在同一直线上，转动作用暂时消失。线圈靠惯性越过这个位置。 直流电动机的<strong>换向器</strong>由两个彼此绝缘的半环组成。线圈每转半周，换向器配合电刷改变线圈中的电流方向，使线圈继续沿原方向转动。</p>
+      <h3>例题　风扇怎样反转？</h3>
+      <p>在磁场由永磁体提供的直流电动机模型中，只对调电源的正负极，线圈的转动方向就会反转。电动机工作时主要把电能转化为机械能，转动部分叫转子，固定部分叫定子。</p>
+    </section>
+
+    <section>
+      <h2>17.5 发电机</h2>
+      <h3>学生实验　怎样产生感应电流？</h3>
+      <p>把导体棒、开关和灵敏电流计串联，将导体棒放在蹄形磁体的两极之间。保持磁体静止，每次只改变一个条件，观察指针。</p>
+      <ul>
+        <li>电路闭合，导体棒横向切割磁感线，指针偏转。</li>
+        <li>电路断开，导体棒仍切割磁感线，指针不偏转。</li>
+        <li>电路闭合，导体棒沿磁感线运动，指针不偏转。</li>
+      </ul>
+      <p><strong>闭合电路的一部分导体在磁场中做切割磁感线运动</strong>，电路中就会产生感应电流。这种现象叫电磁感应。单独反转运动方向或磁场方向，感应电流反向。两者同时反转，感应电流方向保持原样。</p>
+      <h3>手摇发电机为什么能点亮小灯？</h3>
+      <p>手摇曲柄带动线圈转动，线圈的两侧切割磁感线，把机械能转化为电能。交流发电机用两个完整的滑环接通外电路，输出电流的大小和方向周期性变化。我国电网的标准频率为 50 Hz，即每秒完成 50 个周期。</p>
+      <h3>例题　导体不动也能发电吗？</h3>
+      <p>固定导体棒，横向移动磁体，使导体棒相对磁场切割磁感线。闭合回路中仍能产生感应电流。大型发电机常让磁场随转子转动，线圈固定在定子上。</p>
+    </section>
+
+    <section>
+      <h2>17.6 跨学科实践　从开关到人工智能</h2>
+      <h3>小灯怎样感知环境？</h3>
+      <p>传感器把光、声、温度等非电学量的变化转化为电信号。控制电路根据这些信号改变用电器的工作状态。</p>
+      <ul>
+        <li>磁控开关。磁体靠近常开干簧管时，两片软铁簧片被磁化，相互吸引，触点闭合。磁体远离时，簧片靠弹力分开。</li>
+        <li>声控、光控、温控开关。分别改变声音、光照和温度，记录开关状态与 LED 的亮灭。比较触发前后，留意模块的灵敏度设置。</li>
+      </ul>
+      <h3>实践　让三盏灯听懂指令</h3>
+      <p>在低压实验板上，先断开电源，按模块标注接好麦克风、控制电源和扬声器。把三盏 LED 分别接到三个受控支路，注意正负极，使用配套限流元件。检查接线后再通电。 麦克风采集声音，识别模块把语音转换为数字信号并识别指令，继电器控制相应支路。依次测试“打开一号灯”“打开三号灯”“关闭一号灯”，记录每次操作后三盏灯的状态。</p>
+      <h3>例题　怎样区别声控和语音识别？</h3>
+      <p>用相近音量分别说“打开一号灯”和“关闭一号灯”。如果装置能根据词义执行不同动作，就表现出了语音识别能力。普通声控开关主要根据声音强弱触发。语音机器人还能通过主板协调麦克风、扬声器和指示灯，实现对话和反馈。</p>
+    </section>
+
+    <section>
+      <h2>17.7 全章复习</h2>
+      <h3>看到实验装置，先找输入和输出</h3>
+      <ul>
+        <li>通电导线旁的磁针偏转。电流产生磁场，应用有电磁铁和电磁继电器。</li>
+        <li>接上电源，磁场中的线圈转动。磁场对通电导体有力的作用，电动机把电能转化为机械能。</li>
+        <li>转动线圈，电流计偏转。电磁感应使回路产生电流，发电机把机械能转化为电能。</li>
+      </ul>
+      <h3>综合例题　同一个线圈能做两种实验吗？</h3>
+      <p>给磁场中的线圈通电，观察转动。再断开电源，把线圈接到灵敏电流计上，用手转动线圈，观察指针。第一次以电流为输入，第二次以转动为输入。若第二次指针始终不动，先检查回路是否闭合，再检查线圈转动时是否切割磁感线。</p>
+      <h3>学习资料</h3>
+      <p>北师大版九年级物理全一册（2022 年版课程标准修订）第 114—154 页。配套讲义第 42—44 讲及第 45、46 讲全章复习与巩固。</p>
+    </section>
+<div class="pager"><button id="prev">上一节</button><span id="position"></span><button id="next">下一节</button></div>
+</div>
+</main>
+<script>
+const sections = [...document.querySelectorAll('section')];
+const nav = document.querySelector('nav');
+const modes = [...document.querySelectorAll('#modes button')];
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+const positionLabel = document.querySelector('#position');
+const score = document.querySelector('#score');
+const questions = [
+['一根铁钉被磁体吸引，能否据此断定铁钉原来就有磁性？','能','不能',1,'铁钉可以在靠近磁体时被磁化。要判断原来是否有磁性，可以先观察它能否吸引大头针。'],
+['从螺线管右端看，电流沿顺时针方向绕行。右端是什么磁极？','N 极','S 极',1,'右手四指沿顺时针弯曲，拇指指向管内，右端是 S 极。'],
+['研究匝数对磁性的影响，怎样让两个电磁铁通过相同的电流？','串联','并联',0,'串联电路中各处电流相等。并联时两线圈电阻可能不同。'],
+['电流方向和磁场方向同时反转，导体受力方向怎样变化？','反向','保持原样',1,'每反转一个方向，受力方向就反转一次。'],
+['闭合回路中，导体棒沿磁感线方向运动。电流计会偏转吗？','会','不会',1,'导体棒沿磁感线运动时没有切割磁感线。'],
+['关门时磁体靠近常开干簧管，开门时磁体远离。要让开门触发报警，应怎样控制报警器？','干簧管闭合时报警','干簧管断开时报警',1,'开门时簧片分开。可让干簧管控制继电器线圈，报警器接在常闭支路。'],
+['摇动手电筒，内部磁体在线圈中往复运动，灯亮了。主要利用什么原理？','电磁感应','电流的磁效应',0,'磁体相对线圈运动，线圈中产生感应电流，机械能转化为电能。']
+];
+const solved = new Set();
+function updateScore(){
+  score.textContent = '自测答对 '+solved.size+' / '+questions.length+' 题';
+}
+updateScore();
+sections.forEach((section,i)=>{
+  const [question,a,b,answer,reason] = questions[i];
+  const quiz = document.createElement('fieldset');
+  quiz.innerHTML = '<legend>自测</legend><p>'+question+'</p><div class="controls"></div><div class="feedback" role="status"></div>';
+  const feedback = quiz.querySelector('.feedback');
+  [a,b].forEach((choice,j)=>{
+    const button = document.createElement('button');
+    button.textContent = choice;
+    button.setAttribute('aria-pressed','false');
+    button.onclick = ()=>{
+      for(const option of quiz.querySelectorAll('button')) option.setAttribute('aria-pressed',option===button);
+      const correct = j===answer;
+      feedback.classList.toggle('correct',correct);
+      feedback.textContent = correct ? '答对了。'+reason : '再试一次。'+reason;
+      if(correct) solved.add(i);
+      else solved.delete(i);
+      updateScore();
+    };
+    quiz.querySelector('.controls').append(button);
+  });
+  section.append(quiz);
+});
+const red='#c2353e', blue='#2063a4', green='#007666', ink='#173447';
+function experiment(index,title,settings,draw){
+  const panel = document.createElement('div');
+  panel.className = 'lab';
+  panel.innerHTML = '<h3>'+title+'</h3><canvas width="1120" height="410" role="img"></canvas><div class="controls"></div><output aria-live="polite"></output>';
+  sections[index].querySelector('h3').before(panel);
+  const canvas = panel.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2,2);
+  const controls = panel.querySelector('.controls');
+  const inputs = settings.map(([name,...options])=>{
+    const label = document.createElement('label');
+    label.textContent = name;
+    const select = document.createElement('select');
+    for(const option of options) select.add(new Option(option));
+    label.append(select);
+    controls.append(label);
+    return select;
+  });
+  function write(value,x,y,color=ink,size=22){
+    ctx.fillStyle=color;
+    ctx.font='bold '+size+'px system-ui';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(value,x,y);
+  }
+  function line(x,y,X,Y,color=ink,width=3,arrow=false){
+    ctx.strokeStyle=color;
+    ctx.lineWidth=width;
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.lineTo(X,Y);
+    if(arrow){
+      const angle=Math.atan2(Y-y,X-x);
+      for(const offset of [-.55,.55]){
+        ctx.moveTo(X,Y);
+        ctx.lineTo(X-12*Math.cos(angle+offset),Y-12*Math.sin(angle+offset));
+      }
+    }
+    ctx.stroke();
+  }
+  function pole(x,y,north){
+    ctx.fillStyle=north?red:blue;
+    ctx.fillRect(x-42,y-22,84,44);
+    write(north?'N':'S',x,y,'white');
+  }
+  function refresh(){
+    ctx.clearRect(0,0,560,205);
+    const result = draw(inputs.map(input=>input.selectedIndex),{write,line,pole,ctx});
+    panel.querySelector('output').textContent=result;
+    canvas.setAttribute('aria-label',title+'。'+result);
+  }
+  if(index===5){
+    inputs[0].add(new Option('请选择指令'),0);
+    inputs[0].selectedIndex=0;
+    controls.onchange=()=>{
+      refresh();
+      inputs[0].selectedIndex=0;
+    };
+  }else{
+    controls.onchange=refresh;
+  }
+  refresh();
+}
+experiment(0,'观察小磁针的指向',[['左端磁极','N 极','S 极'],['观察位置','磁体上方中央','磁体左侧','磁体右侧']],([reverse,point],{pole,line,write})=>{
+  pole(238,112,!reverse);
+  pole(322,112,reverse);
+  const x=[280,100,460][point], y=point?112:40;
+  const sign=(reverse?-1:1)*(point?-1:1);
+  line(x-32*sign,y,x,y,blue,8);
+  line(x,y,x+32*sign,y,red,8,true);
+  write('N',x+50*sign,y,red);
+  write('S',x-50*sign,y,blue);
+  write('小磁针的 N 极指向该点的磁场方向',280,176,ink,19);
+  return '小磁针的 N 极朝'+(sign>0?'右':'左')+'。'+(point?'磁体外部的磁场从 N 极指向 S 极。':'磁体上方中央的磁场指向 S 极一侧。');
+});
+experiment(1,'从螺线管端面看电流',[['环绕方向','逆时针','顺时针']],([clockwise],{ctx,write,line,pole})=>{
+  ctx.beginPath();
+  ctx.arc(140,100,68,0,2*Math.PI);
+  ctx.strokeStyle=green;
+  ctx.lineWidth=5;
+  ctx.stroke();
+  const sign=clockwise?1:-1;
+  line(140-15*sign,32,140+9*sign,32,green,5,true);
+  line(140+15*sign,168,140-9*sign,168,green,5,true);
+  write('电流',140,100,green);
+  write('观察端',392,50);
+  pole(392,110,!clockwise);
+  return '右手四指沿电流方向弯曲，拇指'+(clockwise?'背向':'朝向')+'观察者。观察端是 '+(clockwise?'S':'N')+' 极。';
+});
+experiment(2,'测试电梯超载报警模型',[['载荷','正常','超载']],([over],{write,line})=>{
+  write('控制电路',112,32);
+  write(over?'线圈通电':'线圈断电',112,92,green);
+  line(182,92,230,92,ink,3,true);
+  write('工作电路',393,32);
+  line(245,105,326,over?146:64,ink,5);
+  line(326,64,365,64,over?ink:green,4);
+  line(326,146,365,146,over?green:ink,4);
+  write('常闭',335,43,ink,17);
+  write('常开',335,170,ink,17);
+  write(over?'电动机停转':'电动机运转',445,64,over?ink:green);
+  write(over?'报警灯亮':'报警灯灭',445,146,over?red:ink);
+  return over?'衔铁吸合，常闭触点断开，常开触点闭合。':'弹簧让衔铁复位，常闭触点接通电动机。';
+});
+function field(reverse,{line,write}){
+  for(const x of [92,168,244,320,396,472]){
+    line(x,reverse?161:44,x,reverse?44:161,blue,3,true);
+  }
+  write('磁场'+(reverse?'向上':'向下'),280,20,blue);
+}
+experiment(3,'判断直导体受力方向',[['磁场','向下','向上'],['电流','垂直纸面向外','垂直纸面向里']],([reverse,inward],tools)=>{
+  field(reverse,tools);
+  const {write,line,ctx}=tools;
+  const right=reverse===inward;
+  ctx.fillStyle='#eef6f8';
+  ctx.fillRect(245,70,70,65);
+  write(inward?'⊗':'⊙',280,102,red,54);
+  line(right?308:252,102,right?433:127,102,red,6,true);
+  write('红色箭头表示受力方向',280,188,red,18);
+  return '导体受力向'+(right?'右':'左')+'。⊙ 表示电流向外，⊗ 表示电流向里。';
+});
+experiment(4,'探究感应电流的产生条件',[['电路','闭合','断开'],['磁场','向下','向上'],['导体运动','向右','向左','向上','向下','静止']],([open,reverse,motion],tools)=>{
+  field(reverse,tools);
+  const {ctx,line,write}=tools;
+  const current=!open && motion<2;
+  const outward=motion!==reverse;
+  ctx.fillStyle='#eef6f8';
+  ctx.fillRect(250,72,60,60);
+  write(current?(outward?'⊙':'⊗'):'○',280,102,red,50);
+  if(motion<2) line(motion?250:310,102,motion?135:425,102,green,6,true);
+  if(motion===2||motion===3) line(280,motion===2?80:124,280,motion===2?38:166,green,6,true);
+  write('绿色箭头表示运动方向，红色符号表示导体横截面',280,188,ink,17);
+  if(open) return '电流计不偏转。电路断开，无法形成持续的电流通路。';
+  if(!current) return '电流计不偏转。导体没有切割磁感线。';
+  return '电流计偏转。导体中感应电流垂直纸面向'+(outward?'外（⊙）':'里（⊗）')+'。';
+});
+const experimentLights=[false,false,false];
+experiment(5,'模拟三路语音开关',[['指令','打开一号灯','打开二号灯','打开三号灯','关闭一号灯','关闭二号灯','关闭三号灯','全部打开','全部关闭']],([choice],{ctx,write})=>{
+  const lights=experimentLights;
+  if(choice>=7) lights.fill(choice===7);
+  else if(choice>0) lights[(choice-1)%3]=choice<=3;
+  lights.forEach((on,i)=>{
+    const x=120+160*i;
+    ctx.beginPath();
+    ctx.arc(x,78,38,0,2*Math.PI);
+    ctx.fillStyle=on?'#ffcb53':'#c5d5dd';
+    ctx.fill();
+    write((i+1)+' 号灯',x,151);
+  });
+  return lights.map((on,i)=>(i+1)+' 号灯'+(on?'亮':'灭')).join('，')+'。';
+});
+const pages=sections.map(section=>{
+  const groups=[];
+  for(const element of [...section.children].slice(1)){
+    if(element.matches('h3,.lab,fieldset')) groups.push([]);
+    groups.at(-1).push(element);
+  }
+  return groups;
+});
+let mode=0, lesson=0, page=0;
+function navigate(target,step=0,scroll=true){
+  lesson=target;
+  page=step;
+  document.body.classList.toggle('slides',mode===1);
+  sections.forEach((section,i)=>{
+    section.hidden=mode!==2 && i!==lesson;
+    pages[i].forEach((group,j)=>{
+      for(const element of group) element.hidden=mode===1 && j!==page;
+    });
+    if(mode!==2 && i===lesson) links[i].setAttribute('aria-current','step');
+    else links[i].removeAttribute('aria-current');
+  });
+  document.querySelector('.pager').hidden=mode===2;
+  prev.disabled=lesson===0 && page===0;
+  next.disabled=lesson===sections.length-1 && (mode!==1 || page===pages[lesson].length-1);
+  prev.textContent=mode===1?'上一页':'上一节';
+  next.textContent=mode===1?'下一页':'下一节';
+  positionLabel.textContent=mode===1?'本节第 '+(page+1)+' / '+pages[lesson].length+' 页':(lesson+1)+' / '+sections.length+' 节';
+  if(scroll) sections[lesson].scrollIntoView();
+}
+const links=sections.map((section,i)=>{
+  const button=document.createElement('button');
+  button.textContent=section.querySelector('h2').textContent;
+  button.onclick=()=>navigate(i);
+  nav.append(button);
+  return button;
+});
+modes.forEach((button,i)=>{
+  button.onclick=()=>{
+    mode=i;
+    modes.forEach(option=>option.setAttribute('aria-pressed',option===button));
+    navigate(lesson,0,false);
+  };
+});
+prev.onclick=()=>{
+  if(page>0) navigate(lesson,page-1);
+  else navigate(lesson-1,mode===1?pages[lesson-1].length-1:0);
+};
+next.onclick=()=>{
+  if(mode===1 && page+1<pages[lesson].length) navigate(lesson,page+1);
+  else navigate(lesson+1);
+};
+document.addEventListener('keydown',event=>{
+  if(mode!==1||event.target.matches('select')) return;
+  if(event.key==='ArrowLeft') prev.click();
+  if(event.key==='ArrowRight') next.click();
+});
+navigate(0,0,false);
+</script>
+</body>
+</html>
