@@ -61,8 +61,33 @@ tr{display:grid;grid-template-columns:1fr 1.3fr;padding:12px;border-bottom:1px s
 td,td:first-child,td:nth-child(2){width:auto;border:0;padding:3px 5px;overflow-wrap:anywhere}
 td:last-child{grid-column:1/-1}
 }
+#matching{padding:clamp(14px,2.5vw,26px);background:white;border:1px solid #d3dfdc;border-radius:12px}
+#matching p{margin:12px 0}
+.match-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.match-grid button{display:flex;flex-direction:column;align-items:center;gap:6px;overflow-wrap:anywhere;padding:12px;font-size:16px}
+.match-grid button[aria-pressed=true]{color:#153548;background:#e4f2ed;outline:2px solid #00695f}
+.match-grid button:disabled{opacity:1}
+.match-grid img{width:100%;height:140px;object-fit:contain}
+.match-grid .clue{font-weight:400;font-size:15px}
+.match-grid .pair{margin-top:auto;color:#00695f}
+.match-grid .wrong{border-color:#a34325;background:#fff2ea}
+.match-grid .wrong .pair{color:#963719}
+.match-grid .right{border-color:#00695f;background:#edf8f3}
+#choices{margin-top:15px}
+#choices button{justify-content:center}
+#choices button.used{background:#f0f4f5}
+#choices button[aria-pressed=true]{background:#e4f2ed}
+#match-review li{margin:12px 0}
+#match-review img{width:100px;height:65px;vertical-align:middle;margin-right:12px}
+@media(max-width:700px){
+#matching .match-grid{grid-template-columns:1fr;gap:8px}
+#targets button{display:grid;grid-template-columns:30% 1fr;text-align:left;padding:8px;gap:4px 12px}
+#targets img{grid-row:1/3;height:90px}
+#choices button{display:block;padding:10px}
+#choices span{margin-left:8px}
+}
 @media print{
-header,nav,#filter,#practice,#count{display:none}
+header,nav,#filter,#practice,#matching,#count{display:none}
 #glossary[hidden],section[hidden],tr[hidden]{display:revert!important}
 tr{break-inside:avoid}
 body{background:white;font-size:12pt}
@@ -76,6 +101,7 @@ body{background:white;font-size:12pt}
 <nav aria-label="学习方式 Study mode">
 <button id="terms" aria-pressed="true">词汇表 · Glossary</button>
 <button id="quiz" aria-pressed="false">看图填词 · Picture quiz (15)</button>
+<button id="match" aria-pressed="false">看图选词 · Match pictures (15)</button>
 </nav>
 <div id="glossary">
 <div id="filter">
@@ -167,6 +193,27 @@ body{background:white;font-size:12pt}
 <div class="actions"><button id="retry">重练错题 · Retry missed</button><button id="restart">全部重练 · Start again</button></div>
 </div>
 </div>
+<div id="matching" hidden>
+<div id="match-board">
+<div class="status"><strong id="round"></strong><span id="match-score"></span></div>
+<p>先选图片，再选对应的词卡。重新选择可修改配对。<br><span lang="en">Select a picture, then its term. Select again to change a match.</span></p>
+<div id="targets" class="match-grid" role="group" aria-label="图片 Pictures"></div>
+<div id="choices" class="match-grid" role="group" aria-label="词卡 Terms"></div>
+<p id="match-feedback" role="status"></p>
+<div class="actions">
+<button id="match-check" class="primary">核对配对 · Check</button>
+<button id="match-next" class="primary" hidden>下一组 · Next</button>
+</div>
+</div>
+<div id="match-summary" hidden>
+<h2 id="match-result"></h2>
+<ol id="match-review"></ol>
+<div class="actions">
+<button id="match-retry">重练错题 · Retry missed</button>
+<button id="match-restart">全部重练 · Start again</button>
+</div>
+</div>
+</div>
 </main>
 <script>
 const el = id => document.getElementById(id)
@@ -209,14 +256,15 @@ function filter(){
 }
 el('search').oninput = el('topic').onchange = filter
 filter()
-function mode(practice){
-  el('terms').setAttribute('aria-pressed',!practice)
-  el('quiz').setAttribute('aria-pressed',practice)
-  el('glossary').hidden = practice
-  el('practice').hidden = !practice
+function mode(active){
+  for(const [button,panel] of [['terms','glossary'],['quiz','practice'],['match','matching']]){
+    el(button).setAttribute('aria-pressed',button===active)
+    el(panel).hidden = button!==active
+  }
 }
-el('terms').onclick = () => mode(false)
-el('quiz').onclick = () => mode(true)
+el('terms').onclick = () => mode('terms')
+el('quiz').onclick = () => mode('quiz')
+el('match').onclick = () => mode('match')
 let deck, index, missed, done, mistakes
 function start(items){
   deck = items
@@ -303,7 +351,7 @@ el('next').onclick = () => {
   el('question').hidden = true
   el('summary').hidden = false
   el('result').textContent = '一次答对 '+(deck.length-missed.length)+' / '+deck.length+' · Correct on first try'
-  el('review').replaceChildren()
+  el('review').textContent = ''
   for(const row of missed){
     const item = document.createElement('li')
     item.textContent = row.cells[0].textContent+' · '+row.cells[1].textContent+' — '+row.cells[2].textContent
@@ -314,6 +362,153 @@ el('next').onclick = () => {
 el('retry').onclick = () => start(missed)
 el('restart').onclick = () => start(questions)
 start(questions)
+function shuffle(items){
+  const result = [...items]
+  for(let i=result.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1))
+    const item = result[i]
+    result[i] = result[j]
+    result[j] = item
+  }
+  return result
+}
+function matchButton(parent,content){
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.innerHTML = content
+  parent.append(button)
+  return button
+}
+function matchTerm(row){
+  return row.cells[0].textContent+' · '+row.cells[1].textContent
+}
+let groups, groupIndex, matchMissed, matchTotal
+function startMatching(items){
+  groups = Array.from({length:Math.ceil(items.length/3)},()=>[])
+  // 先分配共用图片的题目，确保同一组不会出现两张相同的图。
+  const repeated = row => items.some(other=>other!==row && other.dataset.image===row.dataset.image)
+  const ordered = shuffle(items).sort((a,b)=>Number(repeated(b))-Number(repeated(a)))
+  ordered.forEach((row,i)=>groups[i%groups.length].push(row))
+  groupIndex = 0
+  matchTotal = items.length
+  matchMissed = new Set()
+  el('match-board').hidden = false
+  el('match-summary').hidden = true
+  showGroup()
+}
+function showGroup(){
+  const group = groups[groupIndex]
+  const words = shuffle(group)
+  if(words.length>1 && words.every((row,i)=>row===group[i])) words.push(words.shift())
+  const letters = 'ABC'
+  const pairs = new Map()
+  const locked = new Set()
+  let selected = null
+  el('round').textContent = '第 '+(groupIndex+1)+' / '+groups.length+' 组 · Round '+(groupIndex+1)+' of '+groups.length
+  el('targets').textContent = ''
+  el('choices').textContent = ''
+  el('match-next').hidden = true
+  el('match-check').hidden = false
+  const targets = group.map((row,i)=>{
+    const card = matchButton(el('targets'),'<img alt=""><span class="clue"></span><span class="pair"></span>')
+    card.querySelector('img').src = pictures[row.dataset.image]
+    card.querySelector('.clue').textContent = (i+1)+'. '+row.dataset.zh+' '+row.dataset.en
+    card.onclick = ()=>{
+      selected = selected===row ? null : row
+      render()
+    }
+    return card
+  })
+  const choices = words.map((row,i)=>{
+    const card = matchButton(el('choices'),'<strong></strong><span lang="en"></span>')
+    card.querySelector('strong').textContent = letters[i]+'. '+row.cells[0].textContent
+    card.querySelector('span').textContent = row.cells[1].textContent
+    card.onclick = ()=>{
+      if(!selected){
+        el('match-feedback').textContent = '请先选择一张图片 · Select a picture first'
+        return
+      }
+      for(const [picture,word] of pairs){
+        if(word===row) pairs.delete(picture)
+      }
+      pairs.set(selected,row)
+      selected = null
+      render()
+    }
+    return card
+  })
+  function render(){
+    const used = [...pairs.values()]
+    targets.forEach((card,i)=>{
+      const row = group[i]
+      const word = pairs.get(row)
+      card.setAttribute('aria-pressed',row===selected)
+      card.disabled = locked.has(row)
+      card.classList.toggle('right',locked.has(row))
+      card.classList.remove('wrong')
+      card.querySelector('.pair').textContent = word
+        ? (locked.has(row)?'✓ ':'')+letters[words.indexOf(word)]+'. '+matchTerm(word)
+        : '未配对 · Unmatched'
+    })
+    choices.forEach((card,i)=>{
+      const word = words[i]
+      const position = group.findIndex(row=>pairs.get(row)===word)
+      card.disabled = locked.has(word)
+      card.classList.toggle('used',used.includes(word))
+      card.setAttribute('aria-pressed',selected!==null && pairs.get(selected)===word)
+      card.querySelector('strong').textContent = letters[i]+'. '+word.cells[0].textContent+(position<0?'':' ↔ '+(position+1))
+    })
+    el('match-score').textContent = '已配对 · Matched '+pairs.size+' / '+group.length
+    el('match-feedback').textContent = selected ? '请选择词卡 · Choose a term' : ''
+    el('match-check').disabled = pairs.size!==group.length
+  }
+  el('match-check').onclick = ()=>{
+    selected = null
+    group.forEach(row=>{
+      if(pairs.get(row)===row) locked.add(row)
+      else matchMissed.add(row)
+    })
+    render()
+    if(locked.size===group.length){
+      el('match-feedback').textContent = '全部正确 · All correct'
+      el('match-check').hidden = true
+      el('match-next').hidden = false
+      el('match-next').textContent = groupIndex+1===groups.length ? '查看结果 · Results' : '下一组 · Next'
+      el('match-next').focus()
+      return
+    }
+    targets.forEach((card,i)=>{
+      if(!locked.has(group[i])){
+        card.classList.add('wrong')
+        card.querySelector('.pair').textContent += ' ✗'
+      }
+    })
+    el('match-feedback').textContent = '请重新配对标有 ✗ 的图片 · Rematch the pictures marked ✗'
+  }
+  render()
+}
+el('match-next').onclick = ()=>{
+  if(++groupIndex<groups.length){
+    showGroup()
+    return
+  }
+  el('match-board').hidden = true
+  el('match-summary').hidden = false
+  el('match-result').textContent = '一次配对正确 '+(matchTotal-matchMissed.size)+' / '+matchTotal+' · Correct on first try'
+  el('match-review').textContent = ''
+  for(const row of matchMissed){
+    const item = document.createElement('li')
+    const picture = document.createElement('img')
+    picture.src = pictures[row.dataset.image]
+    picture.alt = row.dataset.zh
+    item.append(picture,matchTerm(row))
+    el('match-review').append(item)
+  }
+  el('match-retry').hidden = !matchMissed.size
+}
+el('match-retry').onclick = ()=>startMatching([...matchMissed])
+el('match-restart').onclick = ()=>startMatching(questions)
+startMatching(questions)
 </script>
 </body>
 </html>
